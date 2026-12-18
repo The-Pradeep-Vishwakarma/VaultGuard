@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "VaultGuard",
+  "version": "1.0.0",
+  "description": "Cloud-synced password vault with client-side encryption and real-time breach auditing.",
+  "action": { "default_popup": "popup/popup.html", "default_title": "VaultGuard" },
+  "permissions": ["storage", "clipboardWrite"],
+  "host_permissions": [
+    "http://localhost:3000/*",
+    "https://api.pwnedpasswords.com/*"
+  ]
+}

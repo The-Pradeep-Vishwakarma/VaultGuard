@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>VaultGuard</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <section id="auth-view" hidden>
+    <h1>VaultGuard</h1>
+    <p class="sub">Your master password never leaves this device.</p>
+    <input id="auth-email" type="email" placeholder="Email" autocomplete="username">
+    <input id="auth-master" type="password" placeholder="Master password (10+ characters)" autocomplete="current-password">
+    <div class="row">
+      <button id="btn-login" class="primary">Unlock vault</button>
+      <button id="btn-register">Create account</button>
+    </div>
+    <p id="auth-msg" class="msg" role="alert"></p>
+  </section>
+
+  <section id="vault-view" hidden>
+    <header>
+      <h1>VaultGuard</h1>
+      <div class="row">
+        <button id="btn-add" class="primary">Add login</button>
+        <button id="btn-audit">Run breach audit</button>
+        <button id="btn-lock">Lock</button>
+      </div>
+    </header>
+    <input id="search" type="search" placeholder="Search by title or URL">
+    <p id="summary" class="summary"></p>
+    <div id="cards"></div>
+  </section>
+
+  <div id="modal" hidden>
+    <form id="form">
+      <h2 id="modal-title">Add login</h2>
+      <input id="f-id" type="hidden">
+      <label for="f-title">Title</label>
+      <input id="f-title" required maxlength="255" placeholder="GitHub">
+      <label for="f-url">Website URL</label>
+      <input id="f-url" type="url" required maxlength="500" placeholder="https://github.com">
+      <label for="f-username">Username or email</label>
+      <input id="f-username" required maxlength="255" autocomplete="off">
+      <label for="f-password">Password</label>
+      <input id="f-password" type="password" required maxlength="200" autocomplete="new-password">
+      <div class="row">
+        <button type="button" id="f-show" class="ghost">Show</button>
+        <button type="button" id="f-gen" class="ghost">Generate strong password</button>
+      </div>
+      <div class="row end">
+        <button type="button" id="f-cancel">Cancel</button>
+        <button type="submit" id="f-save" class="primary">Save login</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="toast" role="status" hidden></div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
