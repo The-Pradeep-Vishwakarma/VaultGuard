@@ -3,7 +3,7 @@ import { deriveKeys, importKey, encrypt, decrypt, generatePassword } from '../ut
 import { checkPassword } from '../utils/hibp.js';
 
 const $ = id => document.getElementById(id);
-const MASK = '••••••••••';
+const MASK = '\u2022'.repeat(10);
 let key = null;   // AES CryptoKey, held in memory only
 let items = [];   // vault rows, each with a decrypted `password` field (memory only)
 
@@ -92,7 +92,7 @@ function card(i) {
     el('p', { class: 'user' }, i.username),
     el('div', { class: 'row pwrow' }, pw, toggle),
     i.is_compromised
-      ? el('p', { class: 'badge' }, `⚠️ Found in ${i.breach_count.toLocaleString()} data breaches!`)
+? el('p', { class: 'badge' }, `\u26A0\uFE0F Found in ${i.breach_count.toLocaleString()} data breaches!`)
       : i.last_checked ? el('p', { class: 'ok' }, 'Not found in known breaches') : null,
     el('div', { class: 'row actions' },
       el('button', { onclick: () => navigator.clipboard.writeText(i.password).then(() => toast('Password copied')) }, 'Copy'),
